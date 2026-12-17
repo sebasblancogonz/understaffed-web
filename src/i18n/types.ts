@@ -16,7 +16,7 @@ export interface Card {
   state?: 'awaiting' | 'running' | 'awaitingReview';
 }
 
-/** Colores de rol de la paleta del comp aprobado. */
+/** Colores de agente de la paleta del comp aprobado. */
 export type Tone = 'lilac' | 'orange' | 'green' | 'pink' | 'yellow';
 
 export interface Link {
@@ -69,7 +69,7 @@ export interface Dict {
       notes: { requestChanges: string; sendBack: string };
       /** Lo que se aprueba en el primer paso: los criterios de la spec de la tarea. */
       spec: { head: string; criteria: string[]; valid: string };
-      /** Lo que se revisa antes de aprobar el código: los archivos cambiados y el último mensaje del rol. */
+      /** Lo que se revisa antes de aprobar el código: los archivos cambiados y el último mensaje del agente. */
       code: { head: string; files: { name: string; add: number; del?: number }[]; message: string };
       log: string[];
       review: { files: string; result: string; message: string };
@@ -115,6 +115,8 @@ export interface Dict {
     pick: string;
     /** `prompt`: las instrucciones completas de la plantilla, las del catálogo de la app. */
     templates: { name: string; text: string; tone: Tone; prompt: string }[];
+    /** Lo que se cuenta bajo la lista: el agente por defecto y las instrucciones del proyecto. */
+    extras: { title: string; text: string }[];
     dialog: {
       /** Lo que enseña el diálogo, para quien no lo ve. */
       alt: string;
@@ -123,6 +125,9 @@ export interface Dict {
       name: string;
       prompt: string;
       count: string;
+      provider: string;
+      /** Los proveedores de la app, en su orden. El primero va elegido. */
+      providers: string[];
       model: string;
       modelPlaceholder: string;
       permissions: string;
@@ -149,6 +154,8 @@ export interface Dict {
     text: string;
     /** `href`: la página de esa herramienta. */
     tiles: { name: string; text: string; href?: string }[];
+    /** Dónde está comprobado cada CLI. */
+    note: string;
   };
   waitlist: {
     id: string;

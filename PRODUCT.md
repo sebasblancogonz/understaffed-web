@@ -24,7 +24,7 @@ orden a propósito: entra una persona y el equipo viene después.
 ## Product Purpose
 
 Understaffed gestiona proyectos de software con un equipo de agentes de IA organizados como una
-empresa: el usuario contrata roles, les asigna tareas de un tablero y revisa su trabajo. En la
+empresa: el usuario añade agentes, les asigna tareas de un tablero y revisa su trabajo. En la
 app, el éxito es que el usuario sepa en todo momento qué está en curso, quién lo hace y qué
 espera su decisión, sin salir de una sola ventana.
 
@@ -38,7 +38,8 @@ hay enlace de descarga público.
 ## Positioning
 
 - No llama a APIs de IA: lanza como subproceso el CLI del proveedor que el usuario ya tiene y ya
-  paga, y no pide ni guarda claves ni credenciales. Hoy los CLI compatibles son Claude Code y Codex.
+  paga, y no pide ni guarda claves ni credenciales. Hoy los CLI
+  compatibles son Claude Code, Codex, GitHub Copilot CLI y opencode.
 - Cada tarea del tablero es un cambio de OpenSpec en el repositorio del proyecto. La verdad vive
   en archivos versionados del repo, no en la app.
 - Cada tarea tiene dos aprobaciones humanas: primero la spec y después el código. Nada se
@@ -51,8 +52,8 @@ hay enlace de descarga público.
 - Es una app de escritorio para Windows y macOS que convive con el editor, la terminal y el git
   del usuario.
 - Cada proyecto es una carpeta local, normalmente un repositorio git con OpenSpec.
-- Los roles que escriben código trabajan en un git worktree propio por tarea. Aprobar la tarea
-  integra los cambios en la rama del usuario (squash por defecto) y archiva la spec. Los roles
+- Los agentes que escriben código trabajan en un git worktree propio por tarea. Aprobar la tarea
+  integra los cambios en la rama del usuario (squash por defecto) y archiva la spec. Los agentes
   no técnicos solo producen markdown.
 - El tablero kanban tiene cinco estados: Backlog, Por hacer, En curso, En revisión y Hecho.
 - Las sesiones de trabajo son largas, con la app abierta en segundo plano mientras corren los
@@ -64,10 +65,11 @@ hay enlace de descarga público.
 
 **Lo que la web puede anunciar (confirmado el 2026-11-18)**
 
-- El flujo básico: roles, tablero, spec, ejecución con Claude Code y log en vivo, revisión con
+- El flujo básico: agentes, tablero, spec, ejecución con el CLI del proveedor y log en vivo, revisión con
   diff y las dos aprobaciones.
 - La **vista Estado**: lo que espera tu decisión, lo que está en marcha, la actividad y el coste
-  por rol. El coste por rol es el gasto de las ejecuciones, no un precio de Understaffed.
+  por agente. El coste por agente es el gasto de las ejecuciones, no un precio de Understaffed, y
+  hoy solo lo informa Claude Code.
 - Los **grupos de proyectos**: varios repositorios de un mismo producto con su Estado conjunto y
   un equipo compartido. Las funcionalidades reparten tareas entre los repositorios, con esperas
   que bloquean Ejecutar.
@@ -75,6 +77,7 @@ hay enlace de descarga público.
   la cuenta. Se entra con el email y un código que llega por correo, sin contraseñas.
   - Las ramas de las tareas viajan como git bundles.
   - La fusión es en tres puntos por elemento y solo pregunta por lo que choca.
+  - Al recibir, la app enseña lo que cambió en el otro ordenador, y cada cambio se puede rechazar.
   - Fuente: «Traspaso entre ordenadores» en `../understaffed/PRODUCT.md`.
   - No confundir con la fase 3 de la colaboración entre personas, en la que las ramas son bajo
     demanda.
@@ -84,14 +87,20 @@ hay enlace de descarga público.
   - Dueño y colaborador son papeles en cada cosa compartida.
   - Funciona con un servidor propio. Que funcione también con el servicio de Understaffed
     depende de que ese servicio esté abierto al público (ver «Sin decidir»).
-- Los **roles** (añadido el 2026-11-18 con el rediseño; verificado en el código de la app):
-  - Se contratan desde plantillas: Analista de producto, Desarrollador full-stack, frontend y
-    backend, y Tester. Editar el rol no cambia la plantilla. Fuente:
+- Los **agentes** (hasta el 2026-12-17 se llamaban «roles» y se «contrataban»; verificado en el
+  código de la app, que por dentro conserva `role`):
+  - Un proyecto nuevo trae un agente por defecto, que recibe las tareas nuevas. Las plantillas son
+    puntos de partida opcionales.
+  - Cada proyecto puede tener unas instrucciones, que recibe toda ejecución antes que las de su
+    agente.
+  - Un agente puede preguntar al usuario mientras trabaja, y se le contesta en la app.
+  - Se añaden desde plantillas o en blanco: Analista de producto, Desarrollador full-stack, frontend y
+    backend, y Tester. Editar el agente no cambia la plantilla. Fuente:
     `../understaffed/src-tauri/src/catalog/mod.rs`.
-  - Cada rol tiene nombre, instrucciones de hasta 8000 caracteres, modelo (vacío usa el de Claude
+  - Cada agente tiene nombre, instrucciones de hasta 8000 caracteres, proveedor, modelo (vacío usa el de Claude
     Code, o un alias como opus o sonnet) y el permiso «Ejecutar comandos». Especificar nunca
     ejecuta comandos. Fuente: `../understaffed/src/features/team/RoleForm.tsx` y sus locales.
-  - Plugins, skills, servidores MCP y la web se activan por proyecto o grupo, no por rol; lo que
+  - Plugins, skills, servidores MCP y la web se activan por proyecto o grupo, no por agente; lo que
     no se activa se deniega. Fuente: locales de la app (`role.toolsLine`, `tools.intro`).
 - Cada ejecución carga la configuración personal de Claude Code (CLAUDE.md, hooks, subagentes y
   comandos, y las skills y plugins del propio CLI). Las skills sueltas, los plugins y los servidores
@@ -103,13 +112,16 @@ hay enlace de descarga público.
 **Límites que la web no puede cruzar**
 
 - Plataformas: solo Windows y macOS. No se nombran otros sistemas operativos.
-- Requisitos: git 2.30 o posterior, y Claude Code o Codex instalado y con la sesión iniciada. La
+- Requisitos: git 2.30 o posterior, y uno de los cuatro CLI instalado, con la sesión iniciada (los
+  modelos gratuitos de opencode no la piden). La
   app no instala ninguno, pero explica cómo hacerlo cuando faltan. No hace falta instalar
   base de datos ni OpenSpec.
-- CLI de IA: Claude Code y Codex son los compatibles. Cursor y Copilot forman parte del contexto del
-  usuario, no son integraciones, y no se presentan como compatibles.
-- Colaboración: están hechas las fases 1 y 2. Están pendientes la fase 3 (ramas y logs bajo
-  demanda, y Aprobar que sube al remoto) y las integraciones con Jira, Linear o GitHub Issues,
+- CLI de IA: los compatibles son Claude Code, Codex, GitHub Copilot CLI y opencode. Los tres últimos
+  están comprobados en Windows y no en macOS, y la web lo dice. Cursor forma parte del contexto del
+  usuario: no es una integración y no se presenta como compatible.
+- Colaboración: están hechas las fases 1 y 2. La fase 3 (ramas y logs bajo demanda, y Aprobar
+  que sube al remoto) está en la app, pero falta su recorrido a mano con tres instancias y no se
+  anuncia. Están pendientes las integraciones con Jira, Linear o GitHub Issues,
   los sprints y la delegación entre agentes. Nada de eso se anuncia como disponible.
 - Ejecuciones en paralelo: la app ya ejecuta varias tareas a la vez (confirmado el 2026-11-18),
   así que la demostración puede enseñar dos tareas en marcha.
@@ -160,7 +172,7 @@ el tema claro y oscuro. La app mantiene su estándar sobrio.
 **Revisión (2026-11-18):** las referencias marcan el listón, no el aspecto. La primera versión se
 parecía demasiado a la portada de Notion, y la web toma un estilo propio:
 
-- Etiquetas de rol en colores pastel, con un círculo en lugar del cuadrado. El cuadrado sigue en
+- Etiquetas de agente en colores pastel, con un círculo en lugar del cuadrado. El cuadrado sigue en
   la marca y en los fragmentos de la app.
 - Bricolage Grotesque en los titulares, Inter en el texto.
 - Botones en píldora.
@@ -214,8 +226,8 @@ parecía demasiado a la portada de Notion, y la web toma un estilo propio:
 2. **Solo se afirma lo que es verdad hoy.** Lo que falta se marca como pendiente en lugar de
    rellenarse.
 3. **La verdad vive en el repositorio.** La app es una vista y un mando, no un silo, y la web lo
-   cuenta con los términos de la app: roles, tareas, tablero, spec y revisión.
-4. **Cero configuración para empezar.** Los únicos requisitos son git y Claude Code o Codex, que la app
+   cuenta con los términos de la app: agentes, tareas, tablero, spec y revisión.
+4. **Cero configuración para empezar.** Los únicos requisitos son git y uno de los cuatro CLI, que la app
    detecta y explica cómo instalar.
 5. **Una persona primero, el equipo después.** La historia empieza en el trabajo de una persona
    con sus agentes y crece hacia la colaboración.
