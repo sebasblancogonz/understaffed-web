@@ -26,6 +26,7 @@ const parts = (text: string) => text.split(/(\bgit\b)/g);
         ))
       }
     </ul>
+    <p class="note">{requirements.note}</p>
   </div>
 </section>
 
@@ -74,17 +75,26 @@ const parts = (text: string) => text.split(/(\bgit\b)/g);
     color: var(--muted);
     font-size: var(--step-small);
   }
+  .note {
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: var(--step-small);
+  }
   /* Con un número impar de fichas, la última ocupa la fila entera en dos columnas. */
   .tiles li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
-  /* Cinco en fila solo cuando caben los nombres enteros. */
+  /* Los cuatro CLI en una fila y lo demás en la siguiente, cuando caben los nombres enteros. */
   @media (min-width: 60rem) {
     .tiles {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
     }
+    .tiles li {
+      grid-column: span 3;
+    }
+    .tiles li:nth-child(n + 5),
     .tiles li:last-child:nth-child(odd) {
-      grid-column: auto;
+      grid-column: span 4;
     }
   }
 </style>

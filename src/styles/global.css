@@ -148,7 +148,7 @@ section[id] { scroll-margin-top: 5rem; }
   font-size: var(--step-action);
 }
 
-/* Etiqueta de rol: píldora pastel con su círculo. */
+/* Etiqueta de agente: píldora pastel con su círculo. */
 .tag {
   display: inline-flex;
   align-items: center;

@@ -11,9 +11,9 @@ export const en: Dict = {
     title: 'Understaffed: AI agents for your software projects',
     // DRAFT
     description:
-      'Understaffed: software projects with AI agents. You hire roles, give them tasks from a board, and nothing reaches your branch without your approval.',
+      'Understaffed: software projects with AI agents. You add agents, give them tasks from a board, and nothing reaches your branch without your approval.',
     // DRAFT: requirements, for the structured data
-    softwareRequirements: 'git 2.30 or later, and Claude Code or Codex installed and signed in',
+    softwareRequirements: 'git 2.30 or later, and Claude Code, Codex, GitHub Copilot CLI or opencode installed',
     ogImageAlt: 'Understaffed, software project management with AI agents',
   },
   skip: 'Skip to content',
@@ -23,7 +23,7 @@ export const en: Dict = {
     nav: [
       { id: 'how', label: 'How it works' },
       { id: 'status', label: 'Status' },
-      { id: 'roles', label: 'Roles' },
+      { id: 'agents', label: 'Agents' },
       { id: 'requirements', label: 'Requirements' },
     ],
     cta: 'Request access',
@@ -34,11 +34,11 @@ export const en: Dict = {
     // DRAFT
     title: ['Every task goes', 'through you twice'],
     // DRAFT
-    lead: 'You hire AI roles and assign them tasks from a board. You approve the spec before any code is written, and the code before it reaches your branch.',
+    lead: 'You add AI agents and assign them tasks from a board. You approve the spec before any code is written, and the code before it reaches your branch.',
     cta: 'Request access',
     // DRAFT
     secondary: 'Try the demo',
-    // app (roles of the demo project and the Tester template)
+    // app (agents of the demo project and the Tester template)
     tags: [
       { label: 'Backend', tone: 'lilac' },
       { label: 'Analyst', tone: 'green' },
@@ -97,8 +97,8 @@ export const en: Dict = {
       // DRAFT: what to do at each step
       hints: [
         'Try it: read the criteria of task\u00a0#6 and approve its spec, or request changes.',
-        'The spec is approved. Run the task: its role will work on its own branch.',
-        'The Frontend role is working on its branch. There is nothing for you to do until it finishes.',
+        'The spec is approved. Run the task: its agent will work on its own branch.',
+        'The Frontend agent is working on its branch. There is nothing for you to do until it finishes.',
         'It finished successfully. Look at the files it changed and approve, or send it back with a comment.',
         "All of the task's work in a single commit on your branch, with your hooks and signature.",
       ],
@@ -140,7 +140,7 @@ export const en: Dict = {
       // DRAFT
       fallback: [
         'Approve spec: it moves to To do.',
-        'Run: its role does it on its own branch and it moves to In review.',
+        'Run: its agent does it on its own branch and it moves to In review.',
         'Approve: the code reaches your branch in one commit.',
       ],
     },
@@ -157,7 +157,7 @@ export const en: Dict = {
         // DRAFT
         title: 'First, the spec',
         // DRAFT
-        text: 'You write the task and its role drafts the change in OpenSpec, an open spec format that lives in files in your repository: proposal, requirements with scenarios, design and tasks. You approve it or request changes.',
+        text: 'You write the task and its agent drafts the change in OpenSpec, an open spec format that lives in files in your repository: proposal, requirements with scenarios, design and tasks. You approve it or request changes.',
         shot: { file: 'aprobacion-spec', alt: 'Acceptance criteria in the spec of task #6: “Theme follows the system”, with its requirement and the “Dark system” scenario' },
       },
       {
@@ -165,11 +165,11 @@ export const en: Dict = {
         // DRAFT
         title: 'Then, the work',
         // DRAFT
-        text: 'The role works on its own branch with Claude Code or Codex, the CLI you already have and already pay for. Understaffed stores no keys.',
+        text: 'The agent works on its own branch with the CLI you already have and already pay for: Claude Code, Codex, GitHub Copilot CLI or opencode. If it needs something from you, it asks in the app. Understaffed stores no keys.',
         // app (README), abridged
         code: {
           label: 'How every run is launched with Claude Code (abridged):',
-          text: 'claude -p\n  --output-format stream-json\n  --permission-mode acceptEdits\n  --tools Read,Glob,Grep,Edit,\n          Write,Agent,Skill\n  --append-system-prompt-file\n      <role instructions>',
+          text: 'claude -p\n  --output-format stream-json\n  --permission-mode acceptEdits\n  --tools Read,Glob,Grep,Edit,\n          Write,Agent,Skill\n  --append-system-prompt-file\n      <agent instructions>',
         },
       },
       {
@@ -187,24 +187,24 @@ export const en: Dict = {
     // DRAFT
     title: 'What awaits your decision, at a glance',
     // DRAFT
-    lead: 'The Status view brings together what awaits your approval, what is running, the activity and the cost per role. In a group, across all of its repositories.',
-    // app
-    cost: 'Cost reported by the provider; with a subscription it is an estimate.',
+    lead: 'The Status view brings together what awaits your approval, what is running, the activity and the cost per agent. In a group, across all of its repositories.',
+    // app, plus a DRAFT sentence: the other providers report no cost
+    cost: 'Cost reported by the provider; with a subscription it is an estimate. Today only Claude Code reports it.',
     // DRAFT
     swipe: 'On this screen, swipe each image to see all of it.',
     shots: [
       // DRAFT (titles and captions)
       { file: 'estado-decision', alt: 'The “Waiting on you” list of the Online store group: five tasks from its three repositories, three awaiting your approval and two your review', title: 'Waiting on you', caption: 'The specs and code waiting for your approval across the three repositories of “Online store”.' },
-      { file: 'estado-en-marcha', alt: 'The “Running” strip: the Backend role is running storefront task #5 and has been for under a minute', title: 'Running', caption: 'What is running, which role is doing it and since when.', strip: true },
-      { file: 'estado-coste', alt: 'Cost and time over the last 30 days per role in the storefront project: Backend, Full-stack and Frontend', title: 'Cost per role', caption: 'What the runs of each role have cost over the last 30 days.', strip: true },
+      { file: 'estado-en-marcha', alt: 'The “Running” strip: the Backend agent is running storefront task #5 and has been for under a minute', title: 'Running', caption: 'What is running, which agent is doing it and since when.', strip: true },
+      { file: 'estado-coste', alt: 'Cost and time over the last 30 days per agent in the storefront project: Backend, Full-stack and Frontend', title: 'Cost per agent', caption: 'What the runs of each agent have cost over the last 30 days.', strip: true },
     ],
   },
   roles: {
-    id: 'roles',
+    id: 'agents',
     // DRAFT
-    title: 'Hire the roles you need',
+    title: 'Add the agents you need',
     // DRAFT
-    lead: 'Start from a template or a blank role. Every role has its instructions, its model and its permission to run commands.',
+    lead: 'Start with the default agent and add others, from a template or from scratch. Each one has its own instructions, provider, model and permission to run commands.',
     // DRAFT
     templatesLabel: 'Pick a template to read its instructions',
     // DRAFT
@@ -212,7 +212,7 @@ export const en: Dict = {
     // DRAFT: `{name}` is the template
     pick: 'Show {name} in the dialog',
     // DRAFT
-    caption: 'The app’s hire dialog, with the full instructions of the chosen template.',
+    caption: 'The app’s dialog to add an agent, with the full instructions of the chosen template.',
     // app (template catalogue: name and first sentence of its instructions)
     templates: [
       { name: 'Product analyst', text: 'Your strength is understanding the problem before the solution: what the user needs, why, and how everyone will know it is solved.', tone: 'green', prompt:
@@ -231,20 +231,27 @@ export const en: Dict = {
           'You are a tester. Your goal is that what gets delivered does what the spec says, edge cases included.\n\n- Treat the spec\'s scenarios as acceptance criteria and turn them into automated tests when the project has a place for them.\n- Look for the gaps: empty or huge inputs, errors, permissions, intermediate states and concurrency.\n- When specifying, propose the scenarios that are missing and make clear how each requirement is checked.\n- If you find a bug that is not yours to fix, describe it with the steps to reproduce it instead of hiding it.\n- Never change the app\'s behaviour just to make a test pass.',
       },
     ],
+    // DRAFT: what the dialog does not show
+    extras: [
+      { title: 'The first one is there', text: 'A new project comes with a default agent that gets the new tasks. You edit or remove it like any other.' },
+      { title: 'Project instructions', text: 'You write what applies to everyone once. Every run receives them before the instructions of its agent.' },
+    ],
     // app (RoleForm, locales and template catalogue)
     dialog: {
       // `{name}` is the chosen template
-      alt: 'The app’s “Hire: {name}” dialog, with the role’s name, its instructions, the model and the permission to run commands',
-      hireFrom: 'Hire: {name}',
+      alt: 'The app’s “Add: {name}” dialog, with the agent’s name, its instructions, the provider, the model and the permission to run commands',
+      hireFrom: 'Add: {name}',
       name: 'Name',
       prompt: 'Instructions',
       count: '{used} / {max}',
+      provider: 'Provider',
+      providers: ['Claude Code', 'Codex', 'GitHub Copilot CLI', 'opencode'],
       model: 'Model',
       modelPlaceholder: 'Claude Code default',
       permissions: 'Permissions',
       allowBash: 'Run commands',
       back: 'Templates',
-      confirm: 'Hire',
+      confirm: 'Add',
     },
   },
   local: {
@@ -261,7 +268,7 @@ export const en: Dict = {
         tone: 'yellow',
         points: [
           'Without an account signed in, the app doesn’t connect to any server.',
-          'Each role works on its own branch; approving brings the work to your branch in one commit.',
+          'Each agent works on its own branch; approving brings the work to your branch in one commit.',
         ],
         media: { kind: 'shot', shot: { file: 'tablero-sin-cuenta', alt: 'Foot of the board sidebar with no account: “No account”, “Sign in in Settings” and the Send and Receive buttons inactive' } },
       },
@@ -272,6 +279,7 @@ export const en: Dict = {
         points: [
           'You sign in with your email and a code sent to you, with no passwords.',
           'Send and Receive carry the whole state from one computer to another, task branches included, and it only asks you about what conflicts.',
+          'When you receive, you review what changed on the other computer and reject what you don’t want.',
         ],
         media: { kind: 'shot', shot: { file: 'sincronizacion-ordenadores', alt: 'Your computers in the account settings: Emma’s laptop, this computer, and Office desktop, with the name this computer shows on the other one' } },
       },
@@ -292,15 +300,19 @@ export const en: Dict = {
     // DRAFT
     title: 'Works with what you already use',
     // DRAFT
-    text: 'You need git and one of the two CLIs. Understaffed doesn’t install them, but it explains how when they are missing.',
+    text: 'You need git and one of these four CLIs. Understaffed doesn’t install them, but it explains how when they are missing.',
     // DRAFT
     tiles: [
       { name: 'Claude Code', text: 'Installed and signed in.', href: 'https://claude.com/product/claude-code' },
-      { name: 'Codex', text: 'Or this one, if it is the one you use.', href: 'https://developers.openai.com/codex/cli' },
+      { name: 'Codex', text: 'Installed and signed in.', href: 'https://developers.openai.com/codex/cli' },
+      { name: 'GitHub Copilot CLI', text: 'Installed and signed in.', href: 'https://github.com/github/copilot-cli' },
+      { name: 'opencode', text: 'Installed. Its free models need no sign-in.', href: 'https://opencode.ai/' },
       { name: 'Git', text: '2.30 or later.', href: 'https://git-scm.com/' },
       { name: 'OpenSpec', text: 'Included in the app.', href: 'https://github.com/Fission-AI/OpenSpec' },
       { name: 'Windows and macOS', text: 'Desktop app.' },
     ],
+    // DRAFT: what has been checked with each CLI (the app's README)
+    note: 'Codex, GitHub Copilot CLI and opencode are tested on Windows; not yet on macOS.',
   },
   waitlist: {
     id: 'waitlist',

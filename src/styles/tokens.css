@@ -1,6 +1,6 @@
 /*
  * Tokens de la web, tomados del comp aprobado (.impeccable/mocks/comp-a-centrado.png), muestreados
- * de sus píxeles: fondo blanco, cobalto intenso para la acción principal y cinco colores de rol
+ * de sus píxeles: fondo blanco, cobalto intenso para la acción principal y cinco colores de agente
  * (lila, naranja, verde, rosa y amarillo) para etiquetas y tarjetas. Referencias: Craft, Notion,
  * Dub y monday.com.
  */
@@ -22,8 +22,8 @@
   --brand: #2f5bea;
   --on-brand: #ffffff;
 
-  /* Colores de rol: fondo de etiqueta o tarjeta, y su color fuerte (el cuadrado). */
-  /* Colores de rol en pastel: el tono es el fondo de la etiqueta, la tinta su círculo y el suave el
+  /* Colores de agente: fondo de etiqueta o tarjeta, y su color fuerte (el cuadrado). */
+  /* Colores de agente en pastel: el tono es el fondo de la etiqueta, la tinta su círculo y el suave el
      fondo de las tarjetas. */
   --lilac: #ecdcff;
   --lilac-ink: #b48af5;
@@ -35,7 +35,7 @@
   --pink-ink: #ef86b6;
   --yellow: #fff0bf;
   --yellow-ink: #efbf3f;
-  /* Fondos suaves de tarjeta: el color de rol mezclado con blanco. */
+  /* Fondos suaves de tarjeta: el color de agente mezclado con blanco. */
   --lilac-soft: #f7f1ff;
   --orange-soft: #fff6ec;
   --green-soft: #effcf3;

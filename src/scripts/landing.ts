@@ -1,6 +1,6 @@
 /**
  * El único script de la portada. Todo lo que hace mejora una página que ya está completa sin él:
- * la demostración del hero, el menú de secciones, la sección actual, las plantillas de Roles, el envío de la lista de espera y las entradas de las secciones. Las cadenas vienen del HTML, no de aquí.
+ * la demostración del hero, el menú de secciones, la sección actual, las plantillas de Agentes, el envío de la lista de espera y las entradas de las secciones. Las cadenas vienen del HTML, no de aquí.
  */
 
 (window as unknown as { __landingReady: boolean }).__landingReady = true;
@@ -149,7 +149,7 @@ function initDemo() {
     hint.textContent = text;
     live.textContent = text;
   };
-  // Pedir cambios: el rol vuelve a especificar con el comentario y la spec espera otra vez.
+  // Pedir cambios: el agente vuelve a especificar con el comentario y la spec espera otra vez.
   buttons.request.addEventListener('click', async () => {
     if (busy) return;
     busy = true;
@@ -237,7 +237,7 @@ interface RoleStrings {
   templates: { name: string; prompt: string }[];
 }
 
-/** Roles: elegir una plantilla de la lista enseña su nombre y sus instrucciones en el diálogo. */
+/** Agentes: elegir una plantilla de la lista enseña su nombre y sus instrucciones en el diálogo. */
 function initRoles() {
   const panel = document.querySelector<HTMLElement>('[data-role-dialog]');
   if (!panel || !panel.dataset.strings) return;
